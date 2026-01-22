@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html leng="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech House - Kirish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/all.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .auth-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            background-color: #f8f9fa;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px #0000000d;
+            border: 1px solid #eee;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            background: #fdfdfd;
+            cursor: pointer;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: black;
+            border-top: 3px solid #e3bc3b;
+        }
+
+        .auth-form-container {
+            padding: 30px;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #e3bc3b;
+        }
+
+        .auth-btn {
+            cursor: pointer;
+            width: 100%;
+            padding: 12px;
+            background-color: #e3bc3b;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            background-color: black;
+            color: #e3bc3b;
+        }
+
+        .forgot-pass {
+            text-align: right;
+            display: block;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .forgot-pass:hover {
+            color: #e3bc3b;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .social-login {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .social-login p {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .s-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            transition: 0.3s;
+        }
+
+        .s-icon:hover {
+            border-color: #e3bc3b;
+            color: #e3bc3b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Tech House Logo">
+                </a>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="products.html">Mahsulotlar</a></li>
+                    <li><a href="index.html#azolik">A'zolik paketlari</a></li>
+                    <li><a href="about.html">Kompaniya</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <input type="text" placeholder="Qidirish..." class="search-box">
+                <a href="#" class="icon-btn search-icon" style="margin-left: -15px;"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="login.html" class="icon-btn" style="margin-left: 10px;"><i class="fa-solid fa-user"></i></a>
+                <a href="cart.html" class="icon-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-section">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchTab('login')">Kirish</div>
+                <div class="auth-tab" onclick="switchTab('register')">Ro'yxatdan o'tish</div>
+            </div>
+
+            <div id="login-form" class="auth-form-container">
+                <h3 class="form-title">Xush kelibsiz!</h3>
+                <form action="profile.html">
+                    <div class="form-group">
+                        <label>Telefon raqam yoki Email</label>
+                        <input type="text" placeholder="+998 90 123 45 67" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parol</label>
+                        <input type="password" placeholder="********" required>
+                    </div>
+                    <a href="#" class="forgot-pass">Parolni unutdingizmi?</a>
+                    <button type="submit" class="auth-btn">Kirish</button>
+                </form>
+
+                <div class="social-login">
+                    <p>Yoki ijtimoiy tarmoqlar orqali</p>
+                    <div class="social-icons">
+                        <a href="#" class="s-icon"><i class="fa-brands fa-google"></i></a>
+                        <a href="#" class="s-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="s-icon"><i class="fa-brands fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="register-form" class="auth-form-container hidden">
+                <h3 class="form-title">Yangi hisob yaratish</h3>
+                <form action="profile.html">
+                    <div class="form-group">
+                        <label>Ism va Familiya</label>
+                        <input type="text" placeholder="Ismingizni kiriting" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefon raqam</label>
+                        <input type="tel" placeholder="+998 90 ..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parol o'ylab toping</label>
+                        <input type="password" placeholder="********" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Parolni tasdiqlang</label>
+                        <input type="password" placeholder="********" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Ro'yxatdan o'tish</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>2026 &copy; «Tech House - Maishiy texnika do'konlar tarmog'i»</p>
+            <div class="media-links">
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabs = document.querySelectorAll('.auth-tab');
+
+            if (tab == 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

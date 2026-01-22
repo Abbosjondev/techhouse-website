@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html leng="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech House - Kompaniya haqida</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/all.css">
+
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .about-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+
+        .about-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            color: black;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0px 15px #00000050;
+        }
+
+        .contact-btn {
+            background-color: #e3bc3b;
+            color: black;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .contact-btn:hover {
+            background-color: black;
+            color: #e3bc3b;
+        }
+
+        .locations-section {
+            padding: 60px 0;
+            background-color: #f9f9f9;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            color: black;
+        }
+
+        .locations-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .location-card {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+            width: 30%;
+        }
+
+        .location-card:hover {
+            border-color: #e3bc3b;
+            box-shadow: 0 5px 15px #0000001a;
+        }
+
+        .location-card h3 {
+            color: #e3bc3b;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .location-card p {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .location-card i {
+            color: #333;
+            width: 20px;
+            text-align: center;
+            margin-right: 5px;
+        }
+
+
+        /* Mobil va tablet uchun (768px dan kichkina ekranlar) */
+        @media (max-width: 768px) {
+
+            .about-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-text,
+            .about-image {
+                flex: none;
+                width: 100%;
+            }
+
+            .location-card {
+                width: 45%;
+            }
+        }
+
+        /* Mobile (480px dan kichkina - telefonlar) */
+        @media (max-width: 480px) {
+            .location-card {
+                width: 100%;
+            }
+
+            .about-text h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Tech House Logo">
+                </a>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="products.html">Mahsulotlar</a></li>
+                    <li><a href="index.html#azolik">A'zolik paketlari</a></li>
+                    <li><a href="about.html" class="active">Kompaniya</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <input type="text" placeholder="Qidirish..." class="search-box">
+                <a href="#" class="icon-btn search-icon" style="margin-left: -15px;"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="login.html" class="icon-btn" style="margin-left: 10px;"><i class="fa-solid fa-user"></i></a>
+                <a href="cart.html" class="icon-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="about-section">
+            <div class="container">
+                <div class="about-wrapper">
+                    <div class="about-text">
+                        <h2>Sifat va Ishonch: <span style="color: #e3bc3b;">Tech House</span></h2>
+                        <p>
+                            Bizning kompaniyamiz O'zbekistonda maishiy texnika va elektronika savdosi bo'yicha
+                            yetakchilardan biri hisoblanadi.
+                            Biz mijozlarimizga jahon standartlariga javob beradigan eng so'nggi texnologiyalarni taqdim
+                            etamiz.
+                        </p>
+                        <p>
+                            Tech House — zamonaviy maishiy texnika va qulaylik markazi. Bizda oshxona jihozlaridan tortib,
+                            aqlli uy tizimlarigacha
+                            barcha turdagi mahsulotlarni topishingiz mumkin. Bizning maqsadimiz — har bir xonadonga
+                            zamonaviy qulaylik olib kirishdir.
+                        </p>
+                        <p>
+                            <strong>Qolaversa biz taqdim etamiz:</strong> 1 yillik rasmiy kafolat, tezkor yetkazib berish
+                            xizmati va 24/7 mijozlarni qo'llab-quvvatlash markazi.
+                        </p>
+                        <a href="contact.html" class="contact-btn">Biz bilan bog'laning</a>
+                    </div>
+
+                    <div class="about-image">
+                        <img src="images/office.png" alt="Tech House Ofisi">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="locations-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Bizning Filiallarimiz</h2>
+                    <p>Sizga eng yaqin do'konimizga tashrif buyuring</p>
+                </div>
+
+                <div class="locations-grid">
+                    <div class="location-card">
+                        <h3><i class="fa-solid fa-shop"></i> Tech House - Chilonzor</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> Bunyodkor ko'chasi, 15-uy</p>
+                        <p><i class="fa-regular fa-clock"></i> 09:00 - 21:00 (Dam olishsiz)</p>
+                        <p><i class="fa-solid fa-phone"></i> +998 71 200 11 01</p>
+                    </div>
+
+                    <div class="location-card">
+                        <h3><i class="fa-solid fa-shop"></i> Tech House - Yunusobod</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> Amir Temur shoh ko'chasi, Mega Planet</p>
+                        <p><i class="fa-regular fa-clock"></i> 09:00 - 22:00 (Dam olishsiz)</p>
+                        <p><i class="fa-solid fa-phone"></i> +998 71 200 11 02</p>
+                    </div>
+
+                    <div class="location-card">
+                        <h3><i class="fa-solid fa-shop"></i> Tech House - Mirobod</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> Nukus ko'chasi, 22-A</p>
+                        <p><i class="fa-regular fa-clock"></i> 09:00 - 21:00 (Dam olishsiz)</p>
+                        <p><i class="fa-solid fa-phone"></i> +998 71 200 11 03</p>
+                    </div>
+
+                    <div class="location-card">
+                        <h3><i class="fa-solid fa-shop"></i> Tech House - Sergeli</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> Yangi Sergeli yo'li, Avto Bozori yonida</p>
+                        <p><i class="fa-regular fa-clock"></i> 09:00 - 20:00 (Dushanba dam olish)</p>
+                        <p><i class="fa-solid fa-phone"></i> +998 71 200 11 04</p>
+                    </div>
+
+                    <div class="location-card">
+                        <h3><i class="fa-solid fa-shop"></i> Tech House - Samarqand Darvoza</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> Qoratosh ko'chasi, 5A</p>
+                        <p><i class="fa-regular fa-clock"></i> 10:00 - 22:00 (Dam olishsiz)</p>
+                        <p><i class="fa-solid fa-phone"></i> +998 71 200 11 05</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>2026 &copy; «Tech House - Maishiy texnika do'konlar tarmog'i»</p>
+            <div class="media-links">
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

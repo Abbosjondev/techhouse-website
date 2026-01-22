@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech House - Savatcha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/all.css">
+
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .cart-page-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .cart-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .cart-layout {
+            display: flex;
+            gap: 30px;
+        }
+
+        .cart-items {
+            flex: 2.5;
+        }
+
+        .cart-item {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .c-img {
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .c-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .c-info {
+            flex: 1;
+        }
+
+        .c-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .c-cat {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .c-controls {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .c-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: black;
+            margin-left: 20px;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+            background: transparent;
+            border: none;
+        }
+
+        .remove-btn:hover {
+            color: red;
+        }
+
+        .cart-summary {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .summary-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+            font-size: 22px;
+            font-weight: bold;
+            color: black;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background-color: #e3bc3b;
+            color: black;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .checkout-btn:hover {
+            background-color: black;
+            color: #e3bc3b;
+        }
+
+        @media (max-width: 900px) {
+            .cart-layout {
+                flex-direction: column;
+            }
+
+            .cart-summary {
+                position: static;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .c-img {
+                margin: 0 0 15px 0;
+            }
+
+            .c-controls {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+
+            .c-price {
+                margin: 0;
+            }
+
+            .remove-btn {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Tech House Logo">
+                </a>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="products.html">Mahsulotlar</a></li>
+                    <li><a href="index.html#azolik">A'zolik paketlari</a></li>
+                    <li><a href="about.html">Kompaniya</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <input type="text" placeholder="Qidirish..." class="search-box">
+                <a href="#" class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="cart.html" class="icon-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">2</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="cart-page-container">
+
+        <h1 class="cart-title">Sizning Savatchangiz (2 ta mahsulot)</h1>
+
+        <div class="cart-layout">
+
+            <div class="cart-items">
+
+                <div class="cart-item">
+                    <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                    <div class="c-img">
+                        <img src="images/iphone15.webp" alt="iPhone">
+                    </div>
+                    <div class="c-info">
+                        <h3>iPhone 15 Pro Max 256GB</h3>
+                        <p class="c-cat">Smartfonlar</p>
+                        <div class="c-controls">
+                            <button class="qty-btn">-</button>
+                            <input type="text" value="1" class="qty-input" readonly>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="c-price">14 599 000 so'm</div>
+                </div>
+
+                <div class="cart-item">
+                    <button class="remove-btn"><i class="fa-solid fa-trash"></i></button>
+                    <div class="c-img">
+                        <img src="images/chanyutgich-qop.webp" alt="Karcher">
+                    </div>
+                    <div class="c-info">
+                        <h3>Karcher WD 3 V Changyutgichi</h3>
+                        <p class="c-cat">Changyutgichlar</p>
+                        <div class="c-controls">
+                            <button class="qty-btn">-</button>
+                            <input type="text" value="2" class="qty-input" readonly>
+                            <button class="qty-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="c-price">1 450 000 so'm</div>
+                </div>
+
+            </div>
+
+            <div class="cart-summary">
+                <h3 class="summary-title">Buyurtma ma'lumotlari</h3>
+
+                <div class="summary-row">
+                    <span>iPhone 15 Pro Max:</span>
+                    <span>1x - 14 599 000 so'm</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Karcher WD:</span>
+                    <span>2x - 298 000 so'm</span>
+                </div>
+                <br>
+                <hr><br>
+
+                <div class="summary-row">
+                    <span>Mahsulotlar narxi:</span>
+                    <span>14 897 000 so'm</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Chegirma:</span>
+                    <span>50 000 so'm</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Jami:</span>
+                    <span>14 847 000 so'm</span>
+                </div>
+                <br>
+
+                <a href="checkout.html" class="checkout-btn">Rasmiylashtirish</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>2026 &copy; «Tech House - Maishiy texnika do'konlar tarmog'i»</p>
+            <div class="media-links">
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const minusBtn = document.querySelectorAll('.qty-btn:first-child');
+            const plusBtn = document.querySelectorAll('.qty-btn:last-child');
+
+            minusBtn.forEach(function (minus) {
+                minus.addEventListener('click', function () {
+                    const input = minus.parentElement.querySelector('.qty-input');
+
+                    let number = Number(input.value);
+
+                    if (number > 1) {
+                        number = number - 1;
+                        input.value = number;
+                    }
+                });
+            });
+
+            plusBtn.forEach(function (plus) {
+                plus.addEventListener('click', function () {
+                    const input = plus.parentElement.querySelector('.qty-input');
+
+                    let number = Number(input.value);
+
+                    number = number + 1;
+                    input.value = number;
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>

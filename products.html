@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech House - Mahsulotlar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/all.css">
+
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .shop-container {
+            display: flex;
+            padding: 40px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .products-area {
+            flex: 3;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .shop-header h1 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .sort-select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .products-div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .pro-card {
+            background: white;
+            width: 23%;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pro-card:hover {
+            border-color: #e3bc3b;
+        }
+
+        .badge-sale {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #e3bc3b;
+            color: black;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .badge-new {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .pro-img {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .pro-img img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .pro-info span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .pro-info h3 {
+            font-size: 15px;
+            margin: 5px 0;
+            color: #333;
+            height: 40px;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .review-count {
+            color: #999;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+
+        .pro-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: black;
+            margin-bottom: 10px;
+            margin-top: auto;
+        }
+
+        .cart-btn {
+            width: 100%;
+            padding: 8px;
+            background: white;
+            border: 1px solid #e3bc3b;
+            color: black;
+            font-weight: 600;
+            border-radius: 5px;
+        }
+
+        .cart-btn:hover {
+            background-color: #e3bc3b;
+        }
+
+        .bottom-next {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 10px;
+        }
+
+        .page-btn {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #333;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .page-btn.active,
+        .page-btn:hover {
+            background-color: #e3bc3b;
+            border-color: #e3bc3b;
+            color: black;
+        }
+
+        .sidebar-filter {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e3bc3b;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .price-inputs input {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ffd900;
+            border-radius: 4px;
+        }
+
+        .apply-btn {
+            width: 100%;
+            background-color: black;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .apply-btn:hover {
+            background-color: #333;
+        }
+
+
+        /* (Planshet uchun) */
+        @media (max-width: 992px) {
+            .shop-container {
+                flex-direction: column;
+            }
+
+            .sidebar-filter {
+                order: 2;
+                width: 100%;
+            }
+
+            .pro-card {
+                width: 48%;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .shop-container {
+                padding: 20px 10px;
+            }
+
+            .products-div {
+                gap: 10px;
+            }
+
+            .pro-card {
+                width: 48%;
+                padding: 10px;
+            }
+
+            .pro-info h3 {
+                font-size: 13px;
+                height: 36px;
+            }
+
+            .pro-price {
+                font-size: 14px;
+            }
+
+            .cart-btn {
+                font-size: 12px;
+                padding: 6px;
+            }
+
+            .sidebar-filter {
+                order: 2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Tech House Logo">
+                </a>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="products.html" class="active">Mahsulotlar</a></li>
+                    <li><a href="index.html#azolik">A'zolik paketlari</a></li>
+                    <li><a href="about.html">Kompaniya</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <input type="text" placeholder="Qidirish..." class="search-box">
+                <a href="#" class="icon-btn search-icon" style="margin-left: -15px;"><i
+                        class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="login.html" class="icon-btn" style="margin-left: 10px;"><i class="fa-solid fa-user"></i></a>
+                <a href="cart.html" class="icon-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="shop-container">
+
+        <div class="products-area">
+
+            <div class="shop-header">
+                <h1>Barcha Mahsulotlar</h1>
+                <select class="sort-select">
+                    <option>Saralash: Tavsiya asosida</option>
+                    <option>Arzonroq oldin</option>
+                    <option>Qimmatroq oldin</option>
+                    <option>Reyting bo'yicha</option>
+                </select>
+            </div>
+
+            <div class="products-div">
+                <div class="pro-card">
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/iphone15.webp" alt="iPhone">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Smartfonlar</span>
+                        <h3>iPhone 15 Pro Max 256GB</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span class="review-count">(54 xarid)</span>
+                        </div>
+                        <p class="pro-price">14 599 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <span class="badge-sale badge-sale">-10%</span>
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/s24.webp" alt="Samsung phone">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Smartfonlar</span>
+                        <h3>Samsung Galaxy S24 Ultra</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span class="review-count">(32 xarid)</span>
+                        </div>
+                        <p class="pro-price">12 200 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/macbook.webp" alt="Macbook">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Noutbuklar</span>
+                        <h3>MacBook Air M2 13-inch</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span class="review-count">(12 xarid)</span>
+                        </div>
+                        <p class="pro-price">12 850 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <span class="badge-sale badge-new">Yangi</span>
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/tv.webp" alt="TV">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Televizorlar</span>
+                        <h3>LG 55" 4K Smart TV UHD</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span class="review-count">(89 xarid)</span>
+                        </div>
+                        <p class="pro-price">6 500 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/chanyutgich-qop.webp" alt="Karcher">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Tozalash</span>
+                        <h3>Karcher WD 3 V Changyutgichi</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span class="review-count">(120 xarid)</span>
+                        </div>
+                        <p class="pro-price">1 450 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/fen.webp" alt="Fen">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Go'zallik</span>
+                        <h3>Professional Fen Dyson (Copy)</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span class="review-count">(200 xarid)</span>
+                        </div>
+                        <p class="pro-price">350 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <span class="badge-sale">-25%</span>
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/kir-mashina.webp" alt="Kir moshina">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Katta texnika</span>
+                        <h3>Samsung 7kg Kir Yuvish Mashinasi</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span class="review-count">(45 xarid)</span>
+                        </div>
+                        <p class="pro-price">4 200 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <span class="badge-sale badge-new">Yangi</span>
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/mikro-pech.webp" alt="Pech">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Oshxona</span>
+                        <h3>Artel Mikroto'lqinli Pech</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span class="review-count">(67 xarid)</span>
+                        </div>
+                        <p class="pro-price">850 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <span class="badge-sale badge-new">Foydali</span>
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/blender.webp" alt="Blender">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Oshxona</span>
+                        <h3>Blender maydalagich LG, 2 tasi 1 da</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span class="review-count">(15 xarid)</span>
+                        </div>
+                        <p class="pro-price">560 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/gosht_m.webp" alt="Go'sht">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Oshxona</span>
+                        <h3>Go'sht maydalagich Panasonic</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span class="review-count">(41 xarid)</span>
+                        </div>
+                        <p class="pro-price">1 800 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <span class="badge-sale">-5%</span>
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/konditsioner.webp" alt="Konditsioner">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Iqlim texnikasi</span>
+                        <h3>Konditsioner Rulls 12</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span class="review-count">(10 xarid)</span>
+                        </div>
+                        <p class="pro-price">4 500 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+                <div class="pro-card">
+                    <a href="/product-details.html">
+                        <div class="pro-img">
+                            <img src="images/apple9.webp" alt="Soat">
+                        </div>
+                    </a>
+                    <div class="pro-info">
+                        <span>Gadjetlar</span>
+                        <h3>Aqlli soat Apple Watch Series 9</h3>
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span class="review-count">(55 xarid)</span>
+                        </div>
+                        <p class="pro-price">4 800 000 so'm</p>
+                        <button class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> Savatga</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="bottom-next">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">Keyingi <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+        </div>
+
+        <aside class="sidebar-filter">
+            <h3 class="sidebar-title">Filterlar</h3>
+
+            <div class="filter-group">
+                <h4>Kategoriyalar</h4>
+                <label class="filter-item"><input type="checkbox"> Telefonlar</label>
+                <label class="filter-item"><input type="checkbox"> Noutbuklar</label>
+                <label class="filter-item"><input type="checkbox"> Oshxona texnikasi</label>
+                <label class="filter-item"><input type="checkbox"> Tozalash</label>
+                <label class="filter-item"><input type="checkbox"> Televizorlar</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Narx (so'm)</h4>
+                <div class="price-inputs">
+                    <input type="number" placeholder="Min">
+                    <input type="number" placeholder="Max">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Brendlar</h4>
+                <label class="filter-item"><input type="checkbox"> Apple</label>
+                <label class="filter-item"><input type="checkbox"> Samsung</label>
+                <label class="filter-item"><input type="checkbox"> Artel</label>
+                <label class="filter-item"><input type="checkbox"> LG</label>
+                <label class="filter-item"><input type="checkbox"> Xiaomi</label>
+            </div>
+
+            <button class="apply-btn">Qo'llash</button>
+        </aside>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>2026 &copy; «Tech House - Maishiy texnika do'konlar tarmog'i»</p>
+            <div class="media-links">
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+</body>
+
+</html>

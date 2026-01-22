@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech House - iPhone 15 Pro Max</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/all.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .product-detail-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        .product-gallery {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 470px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .main-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .thumbnail-list {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .thumb-img {
+            width: 70px;
+            height: 70px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .thumb-img:hover,
+        .thumb-img.active {
+            border-color: #e3bc3b;
+        }
+
+        .thumb-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-info-area {
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            color: #ffc107;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .product-rating span {
+            color: #888;
+            margin-left: 5px;
+        }
+
+        .price-tag {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .current-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: black;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        .monthly-pay {
+            background-color: #fff8e1;
+            color: #e3bc3b;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+
+        .btn-like {
+            flex: 0.5;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .service-info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            margin-top: 20px;
+        }
+
+
+        .btn-add-cart {
+            flex: 2;
+            background-color: #e3bc3b;
+            color: black;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-add-cart:hover {
+            background-color: black;
+            color: #e3bc3b;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .service-item i {
+            width: 30px;
+            color: #e3bc3b;
+            font-size: 18px;
+        }
+
+        .details-bottom {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .b-info-header {
+            display: flex;
+            gap: 20px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .info-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #555;
+            border-bottom: 3px solid transparent;
+        }
+
+        .info-btn.active {
+            color: black;
+            border-bottom-color: #e3bc3b;
+            font-weight: bold;
+        }
+
+        .info-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .specs-table tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        .specs-table td {
+            padding: 10px;
+        }
+
+        .specs-title {
+            font-weight: bold;
+            color: black;
+            width: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+
+            .product-title {
+                font-size: 22px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-like {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Tech House Logo">
+                </a>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html" class="active">Bosh Sahifa</a></li>
+                    <li><a href="products.html">Mahsulotlar</a></li>
+                    <li><a href="index.html#azolik">A'zolik paketlari</a></li>
+                    <li><a href="about.html">Kompaniya</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <input type="text" placeholder="Qidirish..." class="search-box">
+                <a href="#" class="icon-btn search-icon" style="margin-left: -15px;"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="login.html" class="icon-btn" style="margin-left: 10px;"><i class="fa-solid fa-user"></i></a>
+                <a href="cart.html" class="icon-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="product-detail-container">
+
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img src="images/iphone15_1.webp" alt="iPhone 15 Pro Max" id="mainImg">
+                </div>
+                <div class="thumbnail-list">
+                    <div class="thumb-img active">
+                        <img src="images/iphone15_1.webp" alt="product img 1">
+                    </div>
+                    <div class="thumb-img">
+                        <img src="images/iphone15_2.webp" alt="product img 2">
+                    </div>
+                    <div class="thumb-img">
+                        <img src="images/iphone15_3.webp" alt="product img 3">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-info-area">
+
+                <h1 class="product-title">Smartfon Apple iPhone 15, 128 GB, 1 SIM/Dual SIM</h1>
+
+                <div class="product-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <span>(54 ta sharh)</span> | <span>2000+ xarid qilingan</span>
+                </div>
+
+                <div class="price-tag">
+                    <div>
+                        <span class="current-price">14 599 000 so'm</span>
+                        <span class="old-price">16 000 000 so'm</span>
+                    </div>
+                    <p>Nasiya savdo bilan:</p>
+                    <div class="monthly-pay">oyiga 1 350 000 so'mdan (12 oy)</div>
+
+                    <div class="action-buttons">
+                        <button class="btn-add-cart">
+                                <i class="fa-solid fa-cart-shopping"></i> <a href="/cart.html">Savatga qo'shish</a>
+                            </button>
+                        <button class="btn-like">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="service-info">
+                    <div class="service-item">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Bepul yetkazib berish (Toshkent bo'ylab)</span>
+                    </div>
+                    <div class="service-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>1 Yil Rasmiy Kafolat</span>
+                    </div>
+                    <div class="service-item">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>10 kun ichida qaytarish imkoniyati</span>
+                    </div>
+                    <div class="service-item">
+                        <i class="fa-solid fa-shop"></i>
+                        <span>Do'kondan olib ketish: <b>Mavjud</b></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <section class="details-bottom">
+            <div class="b-info-header">
+                <button class="info-btn active">Tavsif</button>
+                <button class="info-btn">Xususiyatlari</button>
+                <button class="info-btn">Sharhlar</button>
+            </div>
+
+            <div class="info-content">
+                <h3>Mahsulot haqida</h3>
+                <p>
+                    Yangi iPhone 15 Pro Max — bu titan korpusli ilk iPhone. U boshqa modellardan yengilroq va
+                    mustahkamroq.
+                    A17 Pro chipi bilan jihozlangan bo'lib, o'yinlar va ilovalarda aql bovar qilmas tezlikni taqdim
+                    etadi.
+                </p>
+                <p>
+                    Asosiy kamera endi 48MP bo'lib, suratlar sifati yanada oshirilgan. USB-C porti orqali tezkor
+                    quvvatlash va ma'lumot uzatish mumkin.
+                </p>
+                <br>
+                <h3>Texnik Xususiyatlari</h3>
+                <table class="specs-table">
+                    <tr>
+                        <td class="specs-title">Ekran:</td>
+                        <td>6.7 dyuym, Super Retina XDR OLED</td>
+                    </tr>
+                    <tr>
+                        <td class="specs-title">Protsessor:</td>
+                        <td>Apple Bionic A16</td>
+                    </tr>
+                    <tr>
+                        <td class="specs-title">Xotira:</td>
+                        <td>128 GB</td>
+                    </tr>
+                    <tr>
+                        <td class="specs-title">Kamera:</td>
+                        <td>48 MP + 12 MP + 12 MP</td>
+                    </tr>
+                    <tr>
+                        <td class="specs-title">Batareya:</td>
+                        <td>4422 mAh (29 soat video ko'rish)</td>
+                    </tr>
+                    <tr>
+                        <td class="specs-title">Rang:</td>
+                        <td>Natural Titanium</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>2026 &copy; «Tech House - Maishiy texnika do'konlar tarmog'i»</p>
+            <div class="media-links">
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
